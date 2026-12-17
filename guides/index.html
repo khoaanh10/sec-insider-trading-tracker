@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantitative SEC Form 4 Research Guides | SEC Form 4 Terminal</title>
+  <meta
+    name="description"
+    content="Eight technical and quantitative guides to decoding SEC EDGAR Form 4 filings, Rule 10b5-1 trading plans, cluster buys, C-suite conviction signals, and automated XML pipelines."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/sec-insider-trading-tracker/guides/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">F4</span>
+        <span>SEC Form 4 Terminal<span class="brand-sub">EDGAR XML Insider Intelligence</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Live Dashboard</a>
+        <a href="./">All Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Form 4 API &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 28px; padding-bottom: 48px;">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Terminal</a> / <span>Quant Guides</span>
+    </nav>
+
+    <div class="section-header">
+      <div>
+        <h1 style="margin: 0 0 6px;">Quantitative SEC Form 4 &amp; EDGAR Engineering Guides</h1>
+        <p style="margin: 0; color: var(--text-secondary);">
+          Institutional playbooks for interpreting Section 16 filings and building resilient EDGAR ingestion pipelines.
+        </p>
+      </div>
+      <a href="../" class="btn btn-primary">&larr; Back to Live Terminal</a>
+    </div>
+
+    <div class="guides-grid" style="margin-top: 20px;">
+      <a href="./form4-transaction-codes.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 01 · Taxonomy</span>
+          <h3>Form 4 Transaction Codes: P vs S vs M vs A vs F</h3>
+          <p>Why Code P dominates academic alpha studies while Code M and F are routinely misread.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./rule-10b5-1-trading-plans.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 02 · Signal Noise</span>
+          <h3>Rule 10b5-1 Trading Plans &amp; Cooling-Off Rules</h3>
+          <p>Filtering pre-scheduled automated insider sales using the XML aff10b5One flag.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./cluster-buying-alpha-signals.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 03 · Alpha Signal</span>
+          <h3>Cluster Buying Alpha Signals Explained</h3>
+          <p>Why simultaneous open-market buys by multiple independent insiders compress idiosyncratic risk.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./c-suite-conviction-buys.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 04 · Role Weighting</span>
+          <h3>C-Suite Conviction Buys: CEO vs CFO vs Director</h3>
+          <p>Ranking informational edge across Section 16 officer titles and independent board directors.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./sec-edgar-form4-xml-pipeline.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 05 · Data Engineering</span>
+          <h3>Automated SEC EDGAR REST &amp; XML Pipelines</h3>
+          <p>Fair-access rate limiting, EFTS search-index resolution, and lxml parsing best practices.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./option-exercises-vs-open-market.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 06 · Compensation</span>
+          <h3>Option Exercises (M) &amp; Tax Withholding (F)</h3>
+          <p>Deconstructing RSU vesting mechanics so automated alerts never confuse taxes with exits.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./post-transaction-ownership-sizing.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 07 · Position Sizing</span>
+          <h3>Post-Transaction Ownership &amp; Conviction Sizing</h3>
+          <p>Evaluating sharesOwnedFollowingTransaction to measure true incremental skin in the game.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+      <a href="./direct-vs-indirect-beneficial-ownership.html" class="guide-card">
+        <div>
+          <span class="guide-tag">Guide 08 · Attribution</span>
+          <h3>Direct (D) vs Indirect (I) Beneficial Ownership</h3>
+          <p>Parsing family trusts, GP funds, and 10% institutional owners in multi-owner Form 4s.</p>
+        </div>
+        <span class="guide-read">Read guide &rarr;</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

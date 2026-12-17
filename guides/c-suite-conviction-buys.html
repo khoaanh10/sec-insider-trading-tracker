@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C-Suite Conviction Buys: Weighting CEO, CFO &amp; Director Trades | Quant Guide</title>
+  <meta
+    name="description"
+    content="How institutional quant strategies rank SEC Form 4 open-market purchases across Chief Financial Officers, CEOs, Board Directors, and 10% institutional owners."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/sec-insider-trading-tracker/guides/c-suite-conviction-buys.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "C-Suite Conviction Buys: Weighting CEO, CFO, and Independent Director Purchases",
+    "url": "https://khoaanh10.github.io/sec-insider-trading-tracker/guides/c-suite-conviction-buys.html",
+    "author": { "@type": "Organization", "name": "SEC Form 4 Terminal" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">F4</span>
+        <span>SEC Form 4 Terminal<span class="brand-sub">EDGAR XML Insider Intelligence</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Live Dashboard</a>
+        <a href="./">All Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Form 4 API &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Terminal</a> / <a href="./">Quant Guides</a> / <span>C-Suite Conviction Buys</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 04 · Role Hierarchy</span>
+      <h1>C-Suite Conviction Buys: Weighting CEO, CFO &amp; Director Purchases</h1>
+      <div class="article-meta">
+        <span>XML Elements: &lt;isOfficer&gt;, &lt;officerTitle&gt;, &lt;isDirector&gt;, &lt;isTenPercentOwner&gt;</span>
+      </div>
+
+      <p>
+        Section 16 of the Securities Exchange Act groups insiders into Officers, Directors, and 10%+
+        Beneficial Owners. Empirical market-microstructure studies consistently show that informational
+        edge is unevenly distributed across those roles.
+      </p>
+
+      <h2>1. Empirical Hierarchy of Informational Advantage</h2>
+      <ul>
+        <li><strong>Chief Financial Officer (CFO):</strong> Oversees consolidated gross margins, working capital, debt covenants, and quarterly guidance accuracy. Discretionary CFO Code P purchases historically rank near the top of predictive insider signals.</li>
+        <li><strong>Chief Executive Officer (CEO) &amp; President:</strong> Possesses full visibility into enterprise pipeline, M&amp;A posture, and strategic capital allocation. A CEO deploying six-figure cash on the open market above prior compensation grants is a classic high-conviction signal.</li>
+        <li><strong>Independent Board Directors:</strong> Less involved in day-to-day bookings, yet often bring deep sector/valuation expertise or chair Audit and Risk committees. Watch for first-time open-market purchases by newly appointed directors beyond minimum ownership guidelines.</li>
+        <li><strong>10% Beneficial Owners:</strong> Frequently activist hedge funds, venture sponsors, or family holding vehicles averaging down or defending stakes. Interpret alongside Schedule 13D/13G filings.</li>
+      </ul>
+
+      <h2>2. Normalizing Free-Text <code>&lt;officerTitle&gt;</code> Strings</h2>
+      <p>
+        Unlike standardized transaction codes, <code>&lt;officerTitle&gt;</code> is an arbitrary string:
+        <code>CFO</code>, <code>Chief Financial Officer</code>, <code>EVP &amp; CFO</code>, or
+        <code>Principal Financial Officer</code>. Our analytics engine evaluates both the structured
+        <code>isOfficer</code> flag and regex role tokens so you can isolate C-Suite purchases reliably.
+      </p>
+
+      <p>
+        Explore more: <a href="./direct-vs-indirect-beneficial-ownership.html">Direct vs Indirect Ownership</a>
+        and <a href="./post-transaction-ownership-sizing.html">Post-Transaction Ownership Sizing</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

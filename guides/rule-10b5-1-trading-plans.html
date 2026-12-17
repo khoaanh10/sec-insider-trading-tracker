@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rule 10b5-1 Trading Plans &amp; Form 4 aff10b5One Flag | Quant Guide</title>
+  <meta
+    name="description"
+    content="How SEC Rule 10b5-1 amendments and the Form 4 XML aff10b5One checkbox separate automated pre-scheduled insider sales from urgent discretionary selling."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/sec-insider-trading-tracker/guides/rule-10b5-1-trading-plans.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Rule 10b5-1 Trading Plans: Filtering Scheduled Liquidity from Discretionary Signals",
+    "url": "https://khoaanh10.github.io/sec-insider-trading-tracker/guides/rule-10b5-1-trading-plans.html",
+    "author": { "@type": "Organization", "name": "SEC Form 4 Terminal" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">F4</span>
+        <span>SEC Form 4 Terminal<span class="brand-sub">EDGAR XML Insider Intelligence</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Live Dashboard</a>
+        <a href="./">All Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Form 4 API &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Terminal</a> / <a href="./">Quant Guides</a> / <span>Rule 10b5-1 Trading Plans</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 02 · Signal Denoising</span>
+      <h1>Rule 10b5-1 Trading Plans &amp; the Form 4 <code>&lt;aff10b5One&gt;</code> Flag</h1>
+      <div class="article-meta">
+        <span>XML Element: &lt;aff10b5One&gt; (1 / true vs 0 / false)</span>
+        <span>SEC Schema: X0407+ / X0609</span>
+      </div>
+
+      <p>
+        Before 2023, quantitative researchers had to parse unstructured free-text footnotes in Form 4
+        XML to guess whether an executive sale occurred under an automated Rule 10b5-1 affirmative
+        defense plan. Following SEC rule amendments, modern Form 4 schemas include a dedicated
+        <code>&lt;aff10b5One&gt;</code> boolean tag at the top of every <code>&lt;ownershipDocument&gt;</code>.
+      </p>
+
+      <h2>1. Mandatory Cooling-Off Periods &amp; Signal Implications</h2>
+      <ul>
+        <li><strong>Executive &amp; Director Cooling-Off:</strong> Officers and directors must wait the later of 90 days after plan adoption or 2 business days after filing the Form 10-Q/10-K covering that period (capped at 120 days) before any trade executes.</li>
+        <li><strong>Single-Trade Plan Limits:</strong> Insiders are generally restricted to one single-trade Rule 10b5-1 plan in any 12-month window.</li>
+        <li><strong>Why It Matters for Quants:</strong> A sale flagged <code>aff10b5One = 1</code> was locked in months earlier under preset volume/price formulas. An unscheduled sale (<code>aff10b5One = 0</code>) executed outside a plan carries materially higher information content when paired with weak fundamentals.</li>
+      </ul>
+
+      <h2>2. Parsing Pitfalls in Real EDGAR Filings</h2>
+      <p>
+        SEC EDGAR filing software varies across transfer agents and legal vendors. In raw XML,
+        <code>&lt;aff10b5One&gt;</code> appears both as <code>1</code>/<code>0</code> and as
+        <code>true</code>/<code>false</code>. Occasionally, a filing omits the node entirely on legacy
+        amendments or restricts footnote details explaining tax-withholding 10b5-1 instructions (such as
+        automated sell-to-cover sales upon RSU settlement).
+      </p>
+
+      <pre class="code-snippet"><code>&lt;aff10b5One&gt;1&lt;/aff10b5One&gt;
+&lt;footnotes&gt;
+  &lt;footnote id="F1"&gt;Sales effected pursuant to a Rule 10b5-1 trading plan...&lt;/footnote&gt;
+&lt;/footnotes&gt;</code></pre>
+
+      <div class="callout">
+        <strong>Terminal Usage Tip:</strong> Toggle <em>Exclude 10b5-1 plans</em> on the
+        <a href="../#live-tape">Live Form 4 Tape</a> to isolate purely discretionary insider conviction
+        buys and unscheduled executive sales in one click.
+      </div>
+
+      <p>
+        Related guides: <a href="./option-exercises-vs-open-market.html">Option Exercises (M) &amp; Tax Withholding (F)</a>
+        and <a href="./c-suite-conviction-buys.html">C-Suite Conviction Buys</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Transaction Ownership &amp; Conviction Sizing in Form 4 | Quant Guide</title>
+  <meta
+    name="description"
+    content="How to measure relative stake expansion and true skin-in-the-game conviction using sharesOwnedFollowingTransaction in SEC EDGAR Form 4 XML filings."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/sec-insider-trading-tracker/guides/post-transaction-ownership-sizing.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Post-Transaction Ownership & Skin-in-the-Game Position Sizing",
+    "url": "https://khoaanh10.github.io/sec-insider-trading-tracker/guides/post-transaction-ownership-sizing.html",
+    "author": { "@type": "Organization", "name": "SEC Form 4 Terminal" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">F4</span>
+        <span>SEC Form 4 Terminal<span class="brand-sub">EDGAR XML Insider Intelligence</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Live Dashboard</a>
+        <a href="./">All Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Form 4 API &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Terminal</a> / <a href="./">Quant Guides</a> / <span>Post-Transaction Ownership Sizing</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 07 · Stake Expansion Metrics</span>
+      <h1>Post-Transaction Ownership &amp; Skin-in-the-Game Conviction Sizing</h1>
+      <div class="article-meta">
+        <span>XML Element: &lt;sharesOwnedFollowingTransaction&gt;/&lt;value&gt;</span>
+      </div>
+
+      <p>
+        Dollar trade size alone never tells the full story. A $200,000 open-market buy by a founder who
+        already holds $150 million in stock changes their economic exposure by just 0.13%. Meanwhile,
+        a $200,000 buy that doubles a newly appointed CFO's total equity stake signals profound
+        conviction.
+      </p>
+
+      <h2>1. Computing Fractional Stake Expansion (&Delta;%)</h2>
+      <p>
+        Every Form 4 <code>&lt;nonDerivativeTransaction&gt;</code> reports
+        <code>sharesOwnedFollowingTransaction</code> directly after the transaction clears. For an
+        acquisition (<code>P</code>), pre-trade direct holdings equal:
+      </p>
+      <pre class="code-snippet"><code>preTradeShares = sharesOwnedFollowingTransaction - transactionShares
+stakeExpansionPct = (transactionShares / max(preTradeShares, 1)) * 100</code></pre>
+
+      <h2>2. Interpreting High-Conviction Sales via Remaining Holdings</h2>
+      <p>
+        The same denominator improves interpretation of Code <code>S</code> open-market sales. An
+        executive selling 5% of their post-vesting balance for quarterly diversification leaves 95%
+        exposed to future upside. Conversely, an unscheduled non-10b5-1 sale eliminating 50%–100% of an
+        insider's remaining direct stake warrants deeper balance-sheet scrutiny.
+      </p>
+
+      <div class="callout">
+        <strong>Note on Bucket Granularity:</strong> Under SEC Section 16 rules,
+        <code>sharesOwnedFollowingTransaction</code> reflects holdings within that specific ownership
+        bucket (e.g., Direct vs a specific Indirect Trust), so inspect all rows of multi-bucket
+        filings together.
+      </div>
+    </article>
+  </main>
+</body>
+</html>

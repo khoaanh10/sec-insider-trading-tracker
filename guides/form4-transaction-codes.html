@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEC Form 4 Transaction Codes Explained (P vs S vs M vs A vs F) | Quant Guide</title>
+  <meta
+    name="description"
+    content="Complete quantitative breakdown of SEC Form 4 transaction codes: why Code P open-market buys carry strong informational edge compared to Code S sales, Code M exercises, and Code A/F awards."
+  />
+  <link rel="canonical" href="https://khoaanh10.github.io/sec-insider-trading-tracker/guides/form4-transaction-codes.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "SEC Form 4 Transaction Codes Explained: P vs S vs M vs A vs F",
+    "url": "https://khoaanh10.github.io/sec-insider-trading-tracker/guides/form4-transaction-codes.html",
+    "author": { "@type": "Organization", "name": "SEC Form 4 Terminal" }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../" class="brand">
+        <span class="brand-mark">F4</span>
+        <span>SEC Form 4 Terminal<span class="brand-sub">EDGAR XML Insider Intelligence</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="../">Live Dashboard</a>
+        <a href="./">All Guides</a>
+        <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer" class="nav-cta">Form 4 API &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Terminal</a> / <a href="./">Quant Guides</a> / <span>Form 4 Transaction Codes</span>
+    </nav>
+
+    <article class="article-card">
+      <span class="guide-tag">Guide 01 · SEC Section 16 Taxonomy</span>
+      <h1>SEC Form 4 Transaction Codes: P vs S vs M vs A vs F</h1>
+      <div class="article-meta">
+        <span>XML Element: &lt;transactionCoding&gt;/&lt;transactionCode&gt;</span>
+        <span>Filing Deadline: 2 Business Days</span>
+      </div>
+
+      <p>
+        Every SEC Form 4 filing encodes the economic nature of a Section 16 insider event inside the
+        <code>&lt;transactionCode&gt;</code> XML node. Naive scrapers treat all share acquisitions or
+        dispositions identically, polluting backtests with compensation grants and tax withholdings.
+        Quantitative insider-flow strategies separate true cash-at-risk open-market transactions from
+        mechanical equity compensation events.
+      </p>
+
+      <h2>1. Core Non-Derivative Transaction Code Matrix</h2>
+      <table class="article-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>SEC Official Definition</th>
+            <th>Direction</th>
+            <th>Quant Signal Strength</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono"><strong>P</strong></td>
+            <td>Open-market or private purchase of non-derivative or derivative security</td>
+            <td>Acquire (A)</td>
+            <td style="color: var(--accent-emerald);"><strong>High Alpha</strong> — personal after-tax capital deployed</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>S</strong></td>
+            <td>Open-market or private sale of security</td>
+            <td>Dispose (D)</td>
+            <td style="color: var(--accent-rose);"><strong>Mixed / Context-Dependent</strong> — often liquidity or 10b5-1</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>M</strong></td>
+            <td>Exercise or conversion of derivative security (e.g. stock option)</td>
+            <td>Acquire (A)</td>
+            <td>Low standalone signal; check if shares are retained or sold immediately</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>A</strong></td>
+            <td>Grant, award, or other acquisition pursuant to Rule 16b-3(d)</td>
+            <td>Acquire (A)</td>
+            <td>Zero discretionary signal — routine board/compensation award</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>F</strong></td>
+            <td>Payment of exercise price or tax liability by delivering/withholding securities</td>
+            <td>Dispose (D)</td>
+            <td>Zero bearish signal — mandatory RSU vesting tax settlement</td>
+          </tr>
+          <tr>
+            <td class="mono"><strong>G</strong></td>
+            <td>Bona fide gift of equity securities</td>
+            <td>Dispose / Acquire</td>
+            <td>Estate/charitable transfer; price is omitted in XML</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>2. Why Code P Outperforms Code S in Quantitative Models</h2>
+      <p>
+        Insiders sell stock for dozens of non-informational reasons: diversification, mortgage down
+        payments, divorce settlements, tax liquidity, or automated Rule 10b5-1 schedules. By contrast,
+        an officer or independent director writing a personal check via <strong>Code P</strong> takes on
+        concentrated career and capital risk simultaneously. Unless they believe the equity is
+        materially undervalued relative to intrinsic cash flows or near-term catalysts, rational
+        executives rarely add further exposure to their employer's stock.
+      </p>
+
+      <div class="callout">
+        <strong>Production Filter Rule:</strong> Always exclude Code <code>A</code>, <code>F</code>,
+        and zero-price <code>G</code> transactions when computing insider dollar-volume sentiment ratios.
+        Keep your Buy/Sell ratio strictly anchored on <code>P</code> versus discretionary <code>S</code>.
+      </div>
+
+      <h2>3. Canonical XML Pattern to Parse</h2>
+      <pre class="code-snippet"><code>&lt;transactionCoding&gt;
+  &lt;transactionFormType&gt;4&lt;/transactionFormType&gt;
+  &lt;transactionCode&gt;P&lt;/transactionCode&gt;
+  &lt;equitySwapInvolved&gt;0&lt;/equitySwapInvolved&gt;
+&lt;/transactionCoding&gt;</code></pre>
+
+      <p>
+        Next recommended reading: <a href="./rule-10b5-1-trading-plans.html">Rule 10b5-1 Trading Plans</a>
+        and <a href="./cluster-buying-alpha-signals.html">Cluster Buying Alpha Signals</a>, or pull
+        pre-classified JSON directly via our <a href="https://apify.com/murmuring_booth" target="_blank" rel="noopener noreferrer">Apify sec-form4-insider-trades API</a>.
+      </p>
+    </article>
+  </main>
+</body>
+</html>

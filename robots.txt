@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://khoaanh10.github.io/sec-insider-trading-tracker/sitemap.xml
